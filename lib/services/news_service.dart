@@ -265,14 +265,17 @@ class NewsService {
   }
 
       static List<DisasterEvent> _getSampleDisasterEvents() {
+    // DEMO DATA: these are fixed, illustrative sample bulletins, not real alerts.
+    // They stay in place until the NDMA SACHET CAP feed is integrated.
+    // Titles are prefixed '[Sample] ' and the UI shows a "Demo data" banner.
     return [
       DisasterEvent(
         id: 'in_1',
-        title: 'IMD Alert: Western Disturbance Heavy Precipitation Warning',
+        title: '[Sample] IMD Alert: Western Disturbance Heavy Precipitation Warning',
         description: 'India Meteorological Department issues orange alert for intense rainfall, flash floods, and cloudburst vulnerability across Western Himalayan catchments.',
         location: 'Himachal Pradesh & Uttarakhand, India',
         type: 'FLOOD',
-        date: DateTime.now().subtract(const Duration(hours: 2)),
+        date: DateTime(2025, 6, 11, 9, 0),
         casualties: 'Vulnerable settlements alerted',
         damage: 'Hill road transit disrupted',
         imageUrl: 'https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=800&q=80',
@@ -280,11 +283,11 @@ class NewsService {
       ),
       DisasterEvent(
         id: 'in_2',
-        title: 'CPCB Air Quality Bulletin: Severe Winter Smog & Particulate Spike',
+        title: '[Sample] CPCB Air Quality Bulletin: Severe Winter Smog & Particulate Spike',
         description: 'Central Pollution Control Board records AQI exceeding 380 (Very Poor to Severe) across Indo-Gangetic plains; Stage-IV GRAP mitigation protocols activated.',
         location: 'Delhi-NCR & Northern Plains, India',
         type: 'AIR QUALITY',
-        date: DateTime.now().subtract(const Duration(hours: 5)),
+        date: DateTime(2025, 6, 12, 9, 0),
         casualties: 'High respiratory health advisory',
         damage: 'Construction activities restricted',
         imageUrl: 'https://images.unsplash.com/photo-1576487246293-1383329b35b6?auto=format&fit=crop&w=800&q=80',
@@ -292,11 +295,11 @@ class NewsService {
       ),
       DisasterEvent(
         id: 'in_3',
-        title: 'NDMA Advisory: Western Ghats Slopes & Landslide Vulnerability',
+        title: '[Sample] NDMA Advisory: Western Ghats Slopes & Landslide Vulnerability',
         description: 'National Disaster Management Authority releases geotechnical slope stability report and early warning evacuation protocols for fragile ghat valleys.',
         location: 'Wayanad & Idukki, Kerala, India',
         type: 'LANDSLIDE',
-        date: DateTime.now().subtract(const Duration(hours: 9)),
+        date: DateTime(2025, 6, 13, 9, 0),
         casualties: 'Precautionary transit guidelines issued',
         damage: 'Topsoil saturation monitoring',
         imageUrl: 'https://images.unsplash.com/photo-1545645591-6671c6670876?auto=format&fit=crop&w=800&q=80',
@@ -304,11 +307,11 @@ class NewsService {
       ),
       DisasterEvent(
         id: 'in_4',
-        title: 'Bay of Bengal Cyclonic Storm Watch & Coastal Preparedness',
+        title: '[Sample] Bay of Bengal Cyclonic Storm Watch & Coastal Preparedness',
         description: 'Deep depression in Bay of Bengal tracked heading toward eastern seaboard. Fishermen advised against venture; coastal district NDRF units deployed.',
         location: 'Odisha & Andhra Pradesh Coastline, India',
         type: 'TYPHOON',
-        date: DateTime.now().subtract(const Duration(hours: 14)),
+        date: DateTime(2025, 6, 14, 9, 0),
         casualties: '12 coastal shelters activated',
         damage: 'Tidal surge embankments reinforced',
         imageUrl: 'https://images.unsplash.com/photo-1527482797697-8795b05a13fe?auto=format&fit=crop&w=800&q=80',
@@ -316,11 +319,11 @@ class NewsService {
       ),
       DisasterEvent(
         id: 'in_5',
-        title: 'Down To Earth Special Report: High-Altitude GLOF Risk Mapping',
+        title: '[Sample] Down To Earth Special Report: High-Altitude GLOF Risk Mapping',
         description: 'Comprehensive satellite analysis reveals rapid expansion of glacial moraine dams in Eastern Himalayas, prompting automated early warning sensor installations.',
         location: 'Sikkim & Ladakh, India',
         type: 'CLIMATE EVENT',
-        date: DateTime.now().subtract(const Duration(hours: 20)),
+        date: DateTime(2025, 6, 15, 9, 0),
         casualties: 'Downstream river gauge alerts',
         damage: 'Hydropower diversion tunnels checked',
         imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',

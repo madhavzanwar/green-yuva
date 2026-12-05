@@ -152,7 +152,7 @@ class _ClimaSightsScreenState extends State<ClimaSightsScreen>
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
                 tabs: const [
-                  Tab(text: 'Live CPCB AQI'),
+                  Tab(text: 'Live AQI'),
                   Tab(text: 'Topic Quizzes'),
                   Tab(text: 'Disaster Tracker'),
                   Tab(text: 'Case Studies'),
@@ -270,7 +270,7 @@ class _ClimaSightsScreenState extends State<ClimaSightsScreen>
                           const Icon(Icons.sensors_rounded, size: 13, color: AppColors.solidBlack),
                           const SizedBox(width: 4),
                           Text(
-                            aqiData?.isLive == true ? 'CPCB LIVE MONITOR' : 'CPCB CALIBRATED DATA',
+                            aqiData?.isLive == true ? 'Source: Open-Meteo' : 'Estimated baseline (offline)',
                             style: GoogleFonts.spaceMono(
                               fontSize: 10,
                               fontWeight: FontWeight.w900,

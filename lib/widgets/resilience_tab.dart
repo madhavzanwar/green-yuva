@@ -61,13 +61,16 @@ class _ResilienceTabState extends State<ResilienceTab> {
   }
 
     List<DisasterEvent> _getFallbackDisasterEvents() {
+    // DEMO DATA: these are fixed, illustrative sample bulletins, not real alerts.
+    // They stay in place until the NDMA SACHET CAP feed is integrated.
+    // Titles are prefixed '[Sample] ' and the UI shows a "Demo data" banner.
     return [
       DisasterEvent(
         id: 'in_1',
-        title: 'IMD Alert: Western Disturbance Heavy Precipitation Warning',
+        title: '[Sample] IMD Alert: Western Disturbance Heavy Precipitation Warning',
         description: 'India Meteorological Department issues orange alert for intense rainfall, flash floods, and cloudburst vulnerability across Western Himalayan catchments.',
         location: 'Himachal Pradesh & Uttarakhand, India',
-        date: DateTime.now().subtract(const Duration(hours: 2)),
+        date: DateTime(2025, 6, 11, 9, 0),
         type: 'FLOOD',
         casualties: 'Settlements Alerted',
         damage: 'Hill road transit disrupted',
@@ -76,10 +79,10 @@ class _ResilienceTabState extends State<ResilienceTab> {
       ),
       DisasterEvent(
         id: 'in_2',
-        title: 'CPCB Air Quality Bulletin: Severe Winter Smog & Particulate Spike',
+        title: '[Sample] CPCB Air Quality Bulletin: Severe Winter Smog & Particulate Spike',
         description: 'Central Pollution Control Board records AQI exceeding 380 across Indo-Gangetic plains; Stage-IV GRAP mitigation protocols activated.',
         location: 'Delhi-NCR & Northern Plains, India',
-        date: DateTime.now().subtract(const Duration(hours: 5)),
+        date: DateTime(2025, 6, 12, 9, 0),
         type: 'AIR QUALITY',
         casualties: 'Severe Advisory',
         damage: 'Construction activities restricted',
@@ -88,10 +91,10 @@ class _ResilienceTabState extends State<ResilienceTab> {
       ),
       DisasterEvent(
         id: 'in_3',
-        title: 'NDMA Advisory: Western Ghats Slopes & Landslide Vulnerability',
+        title: '[Sample] NDMA Advisory: Western Ghats Slopes & Landslide Vulnerability',
         description: 'National Disaster Management Authority releases geotechnical slope stability report and early warning evacuation protocols for fragile ghat valleys.',
         location: 'Wayanad & Idukki, Kerala, India',
-        date: DateTime.now().subtract(const Duration(hours: 9)),
+        date: DateTime(2025, 6, 13, 9, 0),
         type: 'LANDSLIDE',
         casualties: 'Guidelines Issued',
         damage: 'Topsoil saturation monitoring',
@@ -100,10 +103,10 @@ class _ResilienceTabState extends State<ResilienceTab> {
       ),
       DisasterEvent(
         id: 'in_4',
-        title: 'Bay of Bengal Cyclonic Storm Watch & Coastal Preparedness',
+        title: '[Sample] Bay of Bengal Cyclonic Storm Watch & Coastal Preparedness',
         description: 'Deep depression in Bay of Bengal tracked heading toward eastern seaboard. Fishermen advised against venture; coastal district NDRF units deployed.',
         location: 'Odisha & Andhra Pradesh Coastline, India',
-        date: DateTime.now().subtract(const Duration(hours: 14)),
+        date: DateTime(2025, 6, 14, 9, 0),
         type: 'TYPHOON',
         casualties: '12 Shelters Active',
         damage: 'Embankments reinforced',
@@ -112,10 +115,10 @@ class _ResilienceTabState extends State<ResilienceTab> {
       ),
       DisasterEvent(
         id: 'in_5',
-        title: 'Down To Earth Special Report: High-Altitude GLOF Risk Mapping',
+        title: '[Sample] Down To Earth Special Report: High-Altitude GLOF Risk Mapping',
         description: 'Comprehensive satellite analysis reveals rapid expansion of glacial moraine dams in Eastern Himalayas, prompting automated early warning sensor installations.',
         location: 'Sikkim & Ladakh, India',
-        date: DateTime.now().subtract(const Duration(hours: 20)),
+        date: DateTime(2025, 6, 15, 9, 0),
         type: 'CLIMATE EVENT',
         casualties: 'River Gauges Alerted',
         damage: 'Diversion tunnels checked',
@@ -166,10 +169,50 @@ class _ResilienceTabState extends State<ResilienceTab> {
       child: Column(
         children: [
           _buildSearchBar(),
+          if (!_isLoading && _showingSampleData) _buildDemoBanner(),
           Expanded(
             child: _isLoading
                 ? _buildLoadingIndicator()
                 : _buildEventsList(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// True when the list contains the hardcoded demo bulletins.
+  bool get _showingSampleData =>
+      _disasterEvents.any((e) => e.title.startsWith('[Sample] '));
+
+  Widget _buildDemoBanner() {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 2),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppColors.butterYellow,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.solidBlack, width: 1.5),
+        boxShadow: const [
+          BoxShadow(
+            color: AppColors.solidBlack,
+            offset: Offset(1.5, 1.5),
+            blurRadius: 0,
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.science_rounded, size: 14, color: AppColors.solidBlack),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              'Demo data \u2014 live alerts coming soon',
+              style: GoogleFonts.spaceMono(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w800,
+                color: AppColors.solidBlack,
+              ),
+            ),
           ),
         ],
       ),
@@ -255,7 +298,7 @@ class _ResilienceTabState extends State<ResilienceTab> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Connecting to IMD, CPCB & NDMA bulletins',
+            'Loading climate news (sample bulletins shown if offline)',
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12,
               fontWeight: FontWeight.w500,

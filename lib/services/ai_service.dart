@@ -391,11 +391,11 @@ Respond STRICTLY with a raw JSON object matching this schema without markdown fe
             classification: parsed['classification']?.toString() ?? 'Action verified',
             confidence: confidence,
             detectedObjects: List<String>.from(parsed['detectedObjects'] ?? []),
-            rationale: parsed['rationale']?.toString() ?? 'Verified via Gemini 1.5 Pro Vision API',
+            rationale: parsed['rationale']?.toString() ?? 'Assessed via Gemini 2.5 Flash Vision API',
             isProvisionalApproved: provisionalApproved,
             karmaAwarded: provisionalApproved ? points : 0,
             auditedAt: DateTime.now(),
-            engineUsed: 'Google Gemini 1.5 Pro Vision API',
+            engineUsed: 'Google Gemini 2.5 Flash Vision API',
           );
         }
       }

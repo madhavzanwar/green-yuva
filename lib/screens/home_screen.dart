@@ -650,7 +650,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           ],
         ),
         const SizedBox(height: 10),
-        // Live CPCB / AQI City Indicator Neo-Brutalist Badge
+        // AQI City Indicator (source: Open-Meteo) Neo-Brutalist Badge
         GestureDetector(
           onTap: _showCitySwitchSheet,
           child: Container(
@@ -706,7 +706,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                               border: Border.all(color: AppColors.solidBlack, width: 1.0),
                             ),
                             child: Text(
-                              _cityAqi?.isLive == true ? 'CPCB LIVE' : 'CPCB DATA',
+                              _cityAqi?.isLive == true ? 'Source: Open-Meteo' : 'Estimated baseline (offline)',
                               style: GoogleFonts.spaceMono(
                                 fontSize: 8.5,
                                 fontWeight: FontWeight.w800,

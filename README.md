@@ -20,14 +20,14 @@
   <a href="https://dart.dev"><img src="https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" /></a>
   <a href="https://firebase.google.com"><img src="https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" /></a>
   <a href="https://supabase.com"><img src="https://img.shields.io/badge/Supabase-Storage%20%7C%20DB-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" /></a>
-  <a href="https://ai.google.dev"><img src="https://img.shields.io/badge/Google%20Gemini-1.5%20Pro-8E75B2?style=for-the-badge&logo=google-gemini&logoColor=white" alt="Gemini AI" /></a>
-  <a href="https://cpcb.nic.in"><img src="https://img.shields.io/badge/CPCB%20India-Live%20AQI-1B5E20?style=for-the-badge&logo=airplay&logoColor=white" alt="CPCB AQI" /></a>
+  <a href="https://ai.google.dev"><img src="https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-8E75B2?style=for-the-badge&logo=google-gemini&logoColor=white" alt="Gemini AI" /></a>
+  <a href="https://open-meteo.com/en/docs/air-quality-api"><img src="https://img.shields.io/badge/Open--Meteo-Air%20Quality%20API-1B5E20?style=for-the-badge&logo=airplay&logoColor=white" alt="Open-Meteo Air Quality" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="License" /></a>
 </p>
 
 > [!TIP]
 > ### 🌿 About Green Yuva & Live Demo
-> **Green Yuva** is an AI-powered, geofenced campus climate action platform & circular student economy. It empowers university students to engage in verified, real-world sustainability actions, trade academic essentials peer-to-peer on **YuvaSwap**, track live city air quality via **CPCB India telemetry**, chat with a cloud-based **Gemini 1.5 Pro climate tutor**, and earn tangible rewards at college cafeterias through the **Karma Points rewards system**.
+> **Green Yuva** is an AI-powered, geofenced campus climate action platform & circular student economy. It empowers university students to engage in verified, real-world sustainability actions, trade academic essentials peer-to-peer on **YuvaSwap**, track city air quality via the **Open-Meteo Air Quality API** (CPCB integration via data.gov.in planned), chat with a cloud-based **Google Gemini (2.5 Flash) climate tutor**, and earn tangible rewards at college cafeterias through the **Karma Points rewards system**.
 > 
 > 🚀 **[Launch Live Demo (greenyuva-e56f6.web.app)](https://greenyuva-e56f6.web.app)** &nbsp;|&nbsp; ⚡ **[Alternative Mirror (greenyuva-e56f6.firebaseapp.com)](https://greenyuva-e56f6.firebaseapp.com)**  
 > *(PWA enabled: open in Safari on iPhone or Chrome on Android and tap **"Add to Home Screen"** to run full-screen)*
@@ -36,6 +36,7 @@
 
 ## 📌 Table of Contents
 - [🌿 About Green Yuva](#-about-green-yuva--live-demo)
+- [🚧 Project Status](#-project-status)
 - [🌍 Vision & The Problem](#-vision--the-problem)
 - [✨ Core Innovation Pillars](#-core-innovation-pillars)
 - [🏛️ System Architecture](#️-system-architecture)
@@ -45,6 +46,20 @@
 - [🔐 Multi-Cloud & Security Architecture](#-multi-cloud--security-architecture)
 - [🚀 Installation & Getting Started](#-installation--getting-started)
 - [🗺️ Campus Decarbonization Roadmap](#️-campus-decarbonization-roadmap)
+- [💚 Funding](#-funding)
+
+---
+
+## 🚧 Project Status
+
+Green Yuva is a **working prototype with a live demo**. Please read the following before relying on any number you see in the app:
+
+- **Some modules use sample data**: the disaster/alert bulletins (IMD, CPCB, NDMA-style items are curated demo content, live NDMA SACHET feed planned), the GreenPassport action ledger and demo reference ID, and the NAAC 7.1 dashboard figures.
+- **Air quality is live** from the Open-Meteo Air Quality API (US AQI, PM2.5, PM10); CPCB integration via data.gov.in is planned.
+- **No user pilot yet.** The app has not been deployed to a real campus cohort.
+- **Tests and CI are in progress.**
+
+See the [Roadmap](#️-campus-decarbonization-roadmap) for what is planned next.
 
 ---
 
@@ -58,7 +73,7 @@ While youth desire to participate in ecological stewardship, traditional climate
 3. **Linear Campus Consumption**: Textbooks, drafters, calculators, and lab gear are discarded at the end of each academic semester instead of circulating within the campus economy.
 
 ### 💡 The Green Yuva Solution
-**Green Yuva** is a high-octane, gamified campus climate ecosystem engineered with a **Neo-Brutalist design language**. It bridges real-world physical eco-actions with digital verification, a verified **Karma Points rewards system**, live **Central Pollution Control Board (CPCB)** air monitoring, an **offline-first tactical campus radar (GreenRush)**, a circular student marketplace (**YuvaSwap**), and a cloud-powered AI climate tutor running Google Gemini 1.5 Pro (**YuvaSathi AI**).
+**Green Yuva** is a gamified campus climate ecosystem engineered with a **Neo-Brutalist design language**. It bridges real-world physical eco-actions with digital verification, a verified **Karma Points rewards system**, city air-quality monitoring via the **Open-Meteo Air Quality API** (CPCB integration via data.gov.in planned), an **offline-first tactical campus radar (GreenRush)**, a circular student marketplace (**YuvaSwap**), and a cloud-powered AI climate tutor running Google Gemini (2.5 Flash) (**YuvaSathi AI**).
 
 ```
    [ Real-World Student Eco Action ] 
@@ -87,23 +102,23 @@ While youth desire to participate in ecological stewardship, traditional climate
 * **Direct In-App Chat & Safety**: Verified student-to-student exchange with designated campus meeting zones.
 
 ### 3. 📊 YuvaSense — Real-Time Indian Environmental Intelligence
-* **Live CPCB India & OpenAQ Integration**: Real-time monitoring of $PM_{2.5}$, $PM_{10}$, $NO_2$, $SO_2$, and composite AQI for Indian metropolitan and tier-2 college hubs.
-* **IMD Disaster Weather Warning Bulletins**: Early-warning alerts for Western Disturbances, flash floods, heatwaves, and seasonal smog spikes.
+* **Open-Meteo Air Quality Integration**: Live US AQI, $PM_{2.5}$ and $PM_{10}$ for Indian metropolitan and tier-2 college hubs, with a CPCB-band category mapping (CPCB integration via data.gov.in planned).
+* **Disaster & Weather Alert Bulletins (sample/demo)**: Sample/demo alert bulletins covering Western Disturbances, flash floods, cyclones and seasonal smog (live NDMA SACHET feed planned). Climate news is fetched from news APIs when keys are configured.
 * **India Action Case Studies**: Curated deep-dives on national benchmarks—Rewa Ultra Mega Solar (MP), Indore Asia's Largest Bio-CNG Plant, and Sikkim's 100% Organic Farming Revolution.
 * **Gamified Climate Quizzes**: Rapid-fire trivia modules covering Renewable Energy, SDG 13, Carbon Offsets, and Waste Segregation.
 
 ### 4. 🤖 YuvaSathi AI — Personalized Campus Eco-Tutor
-* **Powered by Google Gemini 1.5 Pro**: Multimodal intelligence fine-tuned for college zero-waste living, recycling categorization, and carbon calculations.
+* **Powered by Google Gemini (2.5 Flash)**: Multimodal model prompted for college zero-waste living, recycling categorization, and carbon calculations.
 * **Context-Aware Suggestions**: Recommends personalized campus missions based on the student's branch, hostel location, and daily commute pattern.
 
 ### 5. 🪙 Karma Canteen & Campus Rewards System
 * **Tangible Utility for Climate Action**: Students redeem earned Karma Points for campus canteen meals, eco-store merchandise, cafeteria beverages, and university sustainability perks.
 * **Daily Streak Multipliers**: Promotes sustained habit formation with milestone badges and university leaderboard rankings.
 
-### 6. 🪪 Yuva GreenPassport™ — Verifiable MRV & NAAC 7.1 Transcript (Hero Feature)
-* **Verifiable Digital MRV Credential**: Cryptographically signed student climate action transcript proving avoided $\text{CO}_2\text{e}$, landfill methane ($\text{CH}_4$) diverted, sapling survival stewardship, and low-exposure transit.
-* **Instant Dynamic QR Verification**: Publicly auditable proof for corporate recruiters, LinkedIn credentials, and ESG placements.
-* **Institutional NAAC Criterion 7.1 Engine**: 1-click audit dashboard calculating university compliance metrics for NAAC peer-review and NIRF institutional ratings.
+### 6. 🪪 Yuva GreenPassport™ — Climate Action Transcript & NAAC 7.1 Concept (Prototype)
+* **Climate Action Transcript (prototype)**: A student transcript summarising estimated avoided $\text{CO}_2\text{e}$, landfill waste diverted, sapling stewardship, and low-exposure transit. It currently shows sample data; cryptographic signing is planned.
+* **QR Link (demo)**: A QR code and demo reference ID for sharing the transcript. Server-side verification is planned and not yet implemented.
+* **NAAC Criterion 7.1 Dashboard (concept/prototype)**: A draft dashboard exploring how campus action data could map to NAAC 7.1 metrics. Figures are illustrative.
 
 ---
 
@@ -118,7 +133,7 @@ flowchart TD
     classDef rewardStyle fill:#FCE4EC,stroke:#C2185B,stroke-width:2px,font-size:15px,color:#000;
 
     subgraph Client["📱 1. Mobile & Web Client (Flutter 3.x)"]
-        UI["<b>Neo-Brutalist Client Interface</b><br/>• GreenRush GPS Radar (<50m Geo-Fence)<br/>• YuvaSwap Circular P2P Marketplace<br/>• YuvaSense Live CPCB Air Quality Monitor<br/>• Camera Proof Upload Engine"]:::clientStyle
+        UI["<b>Neo-Brutalist Client Interface</b><br/>• GreenRush GPS Radar (<50m Geo-Fence)<br/>• YuvaSwap Circular P2P Marketplace<br/>• YuvaSense Air Quality Monitor (Open-Meteo)<br/>• Camera Proof Upload Engine"]:::clientStyle
     end
 
     subgraph Cloud["☁️ 2. Cloud Infrastructure (Firebase & Supabase)"]
@@ -127,8 +142,8 @@ flowchart TD
     end
 
     subgraph Intelligence["🌐 3. External Intelligence & Sensors"]
-        Gemini["<b>Google Gemini 1.5 Pro AI</b><br/>• YuvaSathi Conversational Eco-Tutor"]:::aiStyle
-        CPCB["<b>CPCB India / OpenAQ Sensors</b><br/>• Live PM2.5, PM10 & Air Quality Telemetry"]:::aiStyle
+        Gemini["<b>Google Gemini 2.5 Flash AI</b><br/>• YuvaSathi Conversational Eco-Tutor"]:::aiStyle
+        CPCB["<b>Open-Meteo Air Quality API</b><br/>• US AQI, PM2.5 & PM10 (CPCB via data.gov.in planned)"]:::aiStyle
     end
 
     subgraph RewardsSection["🪙 4. Campus Rewards & Incentives"]
@@ -139,7 +154,7 @@ flowchart TD
     UI -->|"1. Auth & Realtime Sync"| Firebase
     UI -->|"2. Upload Mission Photos"| Supabase
     UI <-->|"3. Zero-Waste AI Queries"| Gemini
-    UI <-->|"4. Live Sensor Feeds"| CPCB
+    UI <-->|"4. Air Quality API Requests"| CPCB
     Firebase -->|"5. Credit Karma Points"| Rewards
     Rewards -->|"6. Dynamic Canteen QR"| UI
 ```
@@ -160,7 +175,7 @@ sequenceDiagram
 
     Student->>App: Launch App & Auto-Detect Campus (GPS)
     App->>Cloud: Fetch Live AQI & Active Missions
-    Cloud-->>App: Return Hyperlocal Missions & CPCB AQI
+    Cloud-->>App: Return Hyperlocal Missions & Open-Meteo AQI
     Student->>Radar: Navigate to Active Mission Hub (e.g. Miyawaki Drive)
     Radar-->>Student: Proximity Unlocked (<50m to Geo-Fence)
     Student->>App: Complete Action & Capture Photo Proof
@@ -183,7 +198,7 @@ Every screen in Green Yuva has been crafted with a distinctive **Neo-Brutalist U
 | 01. Home Dashboard & AQI | 02. Real-time Notifications | 03. Green Yuva Hubs |
 | :---: | :---: | :---: |
 | <img src="screenshots/showcase/01_home_dashboard.png" width="100%" alt="Home Dashboard" /> | <img src="screenshots/showcase/02_notifications.png" width="100%" alt="Notifications" /> | <img src="screenshots/showcase/03_green_yuva_hubs.png" width="100%" alt="Module Hubs" /> |
-| *Live CPCB AQI, active streak counter, Karma Points balance, and instant Canteen shortcuts.* | *Push alerts for verification approvals, university giveaways, and streak reminders.* | *Full navigation hub: YuvaSwap, GreenRush Radar, YuvaSense, and YuvaVibe.* |
+| *Open-Meteo AQI, active streak counter, Karma Points balance, and instant Canteen shortcuts.* | *Push alerts for verification approvals, university giveaways, and streak reminders.* | *Full navigation hub: YuvaSwap, GreenRush Radar, YuvaSense, and YuvaVibe.* |
 
 ---
 
@@ -195,19 +210,19 @@ Every screen in Green Yuva has been crafted with a distinctive **Neo-Brutalist U
 
 ---
 
-### 🌟 Part 3: Swap Listings, GreenRush Radar & Live CPCB AQI
-| 07. Post Swap Item | 08. GreenRush Tactical Radar | 09. YuvaSense CPCB AQI |
+### 🌟 Part 3: Swap Listings, GreenRush Radar & Live AQI
+| 07. Post Swap Item | 08. GreenRush Tactical Radar | 09. YuvaSense Air Quality |
 | :---: | :---: | :---: |
-| <img src="screenshots/showcase/07_create_swap_item.png" width="100%" alt="Create Swap Item" /> | <img src="screenshots/showcase/08_greenrush_radar_map.png" width="100%" alt="GreenRush Radar" /> | <img src="screenshots/showcase/09_yuvasense_cpcb_aqi.png" width="100%" alt="YuvaSense CPCB AQI" /> |
-| *Publish textbooks, lab coats, and drafters with instant condition badges and pricing.* | *Neo-Brutalist GPS radar scanning campus missions with dynamic compass orientation.* | *Live Central Pollution Control Board telemetry: PM2.5, PM10, and health warnings.* |
+| <img src="screenshots/showcase/07_create_swap_item.png" width="100%" alt="Create Swap Item" /> | <img src="screenshots/showcase/08_greenrush_radar_map.png" width="100%" alt="GreenRush Radar" /> | <img src="screenshots/showcase/09_yuvasense_cpcb_aqi.png" width="100%" alt="YuvaSense Air Quality" /> |
+| *Publish textbooks, lab coats, and drafters with instant condition badges and pricing.* | *Neo-Brutalist GPS radar scanning campus missions with dynamic compass orientation.* | *Live Open-Meteo air quality data: US AQI, PM2.5, PM10, and health warnings (CPCB integration planned).* |
 
 ---
 
 ### 🌟 Part 4: Interactive Quizzes, Disaster Bulletins & Indian Case Studies
-| 10. Climate Quizzes | 11. IMD Disaster Tracker | 12. Indian Benchmark Cases |
+| 10. Climate Quizzes | 11. Disaster Alert Tracker | 12. Indian Benchmark Cases |
 | :---: | :---: | :---: |
 | <img src="screenshots/showcase/10_yuvasense_quizzes.png" width="100%" alt="Climate Quizzes" /> | <img src="screenshots/showcase/11_disaster_tracker.png" width="100%" alt="Disaster Tracker" /> | <img src="screenshots/showcase/12_indian_case_studies.png" width="100%" alt="Indian Case Studies" /> |
-| *Engaging climate challenges on carbon footprints, SDG 13, and solar photovoltaics.* | *Real-time IMD alert bulletins for Western Disturbances and smog flash-points.* | *National benchmarks: Rewa Solar Park, Indore Bio-CNG, and Sikkim 100% Organic.* |
+| *Engaging climate challenges on carbon footprints, SDG 13, and solar photovoltaics.* | *Sample/demo alert bulletins for Western Disturbances and smog flash-points (live NDMA SACHET feed planned).* | *National benchmarks: Rewa Solar Park, Indore Bio-CNG, and Sikkim 100% Organic.* |
 
 ---
 
@@ -227,13 +242,13 @@ Every screen in Green Yuva has been crafted with a distinctive **Neo-Brutalist U
 
 | Logo | Technology | Domain | Role & Implementation in Green Yuva |
 | :---: | :--- | :--- | :--- |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" width="48" height="48" alt="Flutter" /> | **Flutter 3.x** | Client Framework | Cross-platform multi-threaded native rendering for Android & iOS |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" width="48" height="48" alt="Flutter" /> | **Flutter 3.x** | Client Framework | Cross-platform rendering for Android, iOS & web |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" width="48" height="48" alt="Dart" /> | **Dart 3.x** | Core Language | Sound null-safety, strong typing, asynchronous event loop & isolates |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" width="48" height="48" alt="Firebase" /> | **Google Firebase** | Cloud Backend | Reactive Cloud Firestore NoSQL, Firebase Auth session lifecycle & push feeds |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" width="48" height="48" alt="Supabase" /> | **Supabase Cloud** | Distributed Storage | S3-compatible cloud storage for `avatars`, `proofs`, and `swap_images` |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="48" height="48" alt="PostgreSQL" /> | **PostgreSQL** | Relational Store | Resilient relational fallback and high-throughput diagnostic telemetry store |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" width="48" height="48" alt="Google Gemini AI" /> | **Google Gemini AI** | Artificial Intelligence | Multimodal reasoning engine for YuvaSathi AI campus conversational tutoring |
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" width="48" height="48" alt="Google Maps Platform" /> | **Google Maps & CPCB** | Geospatial & Telemetry | Live CPCB India & OpenAQ air quality telemetry + Google Maps SDK integration |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="48" height="48" alt="PostgreSQL" /> | **PostgreSQL** | Relational Store | Relational store (Supabase Postgres) backing the storage fallback |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" width="48" height="48" alt="Google Gemini AI" /> | **Google Gemini AI** | Artificial Intelligence | Gemini 2.5 Flash powers YuvaSathi AI chat and the AI Green Lens photo check |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" width="48" height="48" alt="Google Maps Platform" /> | **Google Maps & Open-Meteo** | Geospatial & Air Quality | Open-Meteo Air Quality API (US AQI, PM2.5, PM10) + Google Maps SDK integration (CPCB via data.gov.in planned) |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="48" height="48" alt="Android" /> | **Android SDK** | Native OS Target | Material Neo-Brutalism system widgets, camera hardware & GPS sensor integration |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" width="48" height="48" alt="Apple iOS" /> | **Apple iOS** | Native OS Target | Cupertino compatibility layer, location permissions & smooth 60fps animations |
 | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="48" height="48" alt="Git" /> | **Git & GitHub** | Source Control | Distributed version control, continuous verification & modular architecture |
@@ -243,16 +258,16 @@ Every screen in Green Yuva has been crafted with a distinctive **Neo-Brutalist U
 ## 🔐 Multi-Cloud & Security Architecture
 
 ### 1. Hybrid Dual-Engine Cloud Pipeline
-Green Yuva implements an enterprise-grade **multi-cloud hybrid architecture**:
-* **Sub-Second Real-Time Synchronization**: Firebase Cloud Firestore manages reactive state changes (leaderboard rankings, Karma Points balances, instant notifications, and moderation queues) with continuous WebSocket listeners.
+Green Yuva uses a **multi-cloud hybrid architecture**:
+* **Real-Time Synchronization**: Firebase Cloud Firestore manages reactive state changes (leaderboard rankings, Karma Points balances, instant notifications, and moderation queues) with continuous WebSocket listeners.
 * **Distributed Binary Storage**: Supabase S3 handles large multi-part media uploads across isolated buckets:
   * `avatars`: User profile pictures with automatic public CDN edge caching.
   * `proofs`: Geo-tagged mission verification images submitted by students.
   * `swap_images`: Multi-photo student marketplace item listings.
 
-### 2. High-Availability Offline Resilience
+### 2. Offline Resilience
 Campus life frequently involves subterranean classrooms, workshops, and basements with poor cellular reception. Green Yuva's `OfflineCacheService` guarantees seamless operation:
-* **Optimistic Local Storage**: Mission lists, CPCB AQI snapshots, and quiz questions are cached locally via `SharedPreferences` and in-memory caches.
+* **Optimistic Local Storage**: Mission lists, air quality snapshots, and quiz questions are cached locally via `SharedPreferences` and in-memory caches.
 * **Pending Submission Queue**: When actions or proofs are submitted offline, they are automatically held in a local FIFO queue and pushed to the cloud backend as soon as connectivity is restored.
 
 ---
@@ -306,10 +321,21 @@ flutter build apk --release
 - [x] **Phase 1: Foundation & Identity** — Complete Neo-Brutalist design overhaul, Green Yuva brand identity, and multi-cloud sync.
 - [x] **Phase 2: Hyperlocal GreenRush Radar** — GPS-enabled tactical radar with geo-fenced campus mission hubs.
 - [x] **Phase 3: YuvaSwap Circular Marketplace** — Student-to-student exchange with automated CO2 savings algorithms.
-- [x] **Phase 4: YuvaSense & Real-Time CPCB AQI** — Central Pollution Control Board live telemetry and IMD disaster warnings.
+- [x] **Phase 4: YuvaSense & Air Quality** — Open-Meteo live AQI and sample/demo disaster alert bulletins.
 - [x] **Phase 5: Karma Canteen & Rewards System** — Real-world perks and vouchers redeemable at college cafeterias.
 - [ ] **Phase 6: Multi-University Inter-Campus League** — State-level leaderboards comparing carbon offsets between institutions.
 - [ ] **Phase 7: IoT Smart Bin Integration** — NFC/QR-enabled smart waste bins that instantly award Karma Points upon verified e-waste disposal.
+
+### 🎯 Upcoming Milestones
+- [ ] **M1 — Real data & trust**: real data (data.gov.in CPCB AQI, NDMA SACHET CAP alerts), server-signed GreenPassport, tests + CI.
+- [ ] **M2 — Pilot**: PCCOE pilot (300 students), Marathi/Hindi localisation.
+- [ ] **M3 — Open & scalable**: multi-campus self-hosting, OpenStreetMap default, pluggable LLM, v1.0 release, CC-BY impact dataset.
+
+---
+
+## 💚 Funding
+
+This project publishes a funding.json manifest ([fundingjson.org](https://fundingjson.org)).
 
 ---
 

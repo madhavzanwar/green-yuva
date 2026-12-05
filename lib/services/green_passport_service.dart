@@ -61,14 +61,21 @@ class GreenPassportService {
     final String shortId = user.id.length > 6 ? user.id.substring(0, 6).toUpperCase() : 'HERO01';
     final String studentCode = 'GY-MRV-$shortId-2026';
 
-    // Deterministic Verification Hash (SHA-style block)
+    // PROTOTYPE: reference ID only. This is NOT a cryptographic hash or signature
+    // (it uses Dart's String.hashCode, which is not even stable across runs).
+    // TODO(M1): sign passports server-side with Ed25519 in a Firebase Cloud Function,
+    // and verify the signature client/verify-page side with the Dart `cryptography`
+    // package (https://pub.dev/packages/cryptography). Then replace referenceId with
+    // the signed payload + signature.
     final String rawHashContent = '$studentCode|${user.fullName}|$karmaScore|$co2Mitigated|$actionCount|2026';
     final int pseudoHash = rawHashContent.hashCode.abs();
-    final String verificationHash = 'SHA256:${pseudoHash.toRadixString(16).padLeft(8, '0')}e4a9b2c8';
+    final String referenceId = 'REF-${pseudoHash.toRadixString(16)}';
 
     final String verificationUrl = 'https://greenyuva-e56f6.web.app/verify/$shortId';
 
-    // Verified Audit Ledger items
+    // PROTOTYPE: sample ledger entries (hardcoded demo data, not read from the user's real actions).
+    // Every entry is flagged isSample = true and the UI labels the list "Sample entries".
+    // TODO(M1): build this from the user's real approved activities in Firestore.
     final List<GreenPassportActionRecord> ledger = [
       GreenPassportActionRecord(
         title: 'Academic Textbook & Drafting Kit Recirculation',
@@ -77,6 +84,7 @@ class GreenPassportService {
         timestamp: DateTime.now().subtract(const Duration(days: 1)),
         verificationType: 'Zero-Transit Peer Handover & QR Handshake',
         icon: Icons.recycling_rounded,
+        isSample: true,
       ),
       GreenPassportActionRecord(
         title: 'Miyawaki Native Sapling Post-Care & Mulching',
@@ -85,14 +93,16 @@ class GreenPassportService {
         timestamp: DateTime.now().subtract(const Duration(days: 3)),
         verificationType: 'Sub-50m Haversine GPS & Gemini Vision AI',
         icon: Icons.park_rounded,
+        isSample: true,
       ),
       GreenPassportActionRecord(
         title: 'Hostel Low-Exposure Non-Motorized Transit',
         category: 'Clean Air',
         impactMetric: '3.4 km Campus Walking Loop • 0.41 kg CO2 Avoided',
         timestamp: DateTime.now().subtract(const Duration(days: 5)),
-        verificationType: 'Geofenced Pedometer & CPCB Air Match',
+        verificationType: 'Geofenced Pedometer (sample)',
         icon: Icons.directions_walk_rounded,
+        isSample: true,
       ),
       GreenPassportActionRecord(
         title: 'Campus Solar Microgrid & Energy Audit Track',
@@ -101,6 +111,7 @@ class GreenPassportService {
         timestamp: DateTime.now().subtract(const Duration(days: 8)),
         verificationType: 'Geofence Perimeter Lock & Timestamp Proof',
         icon: Icons.solar_power_rounded,
+        isSample: true,
       ),
     ];
 
@@ -120,7 +131,7 @@ class GreenPassportService {
       canteenPerksRedeemed: vouchersCount > 0 ? vouchersCount : 3,
       naacScore: naacScore,
       naacGrade: naacGrade,
-      verificationHash: verificationHash,
+      referenceId: referenceId,
       issuedAt: DateTime.now(),
       verificationUrl: verificationUrl,
       recentLedger: ledger,
