@@ -557,7 +557,7 @@ class _AdminModerationDashboardScreenState extends State<AdminModerationDashboar
                         dotColor: isHighConfidence ? Colors.green[800]! : Colors.red[800]!,
                       ),
                       Text(
-                        request.aiEngine ?? 'Gemini 1.5 Pro',
+                        request.aiEngine ?? 'Gemini 2.5 Flash',
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 10,
                           fontWeight: FontWeight.w700,

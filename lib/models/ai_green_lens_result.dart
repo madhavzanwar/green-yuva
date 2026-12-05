@@ -57,7 +57,7 @@ class AIGreenLensResult {
       auditedAt: map['auditedAt'] != null
           ? DateTime.tryParse(map['auditedAt'].toString()) ?? DateTime.now()
           : DateTime.now(),
-      engineUsed: map['engineUsed'] ?? 'Gemini 1.5 Pro Vision',
+      engineUsed: map['engineUsed'] ?? 'Gemini 2.5 Flash Vision',
     );
   }
 }

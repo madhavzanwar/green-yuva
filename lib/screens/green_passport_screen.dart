@@ -88,10 +88,10 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
     showNeoStickerModal(
       context: context,
       stickerEmoji: '🪪',
-      badgeLabel: 'VERIFIABLE MRV CREDENTIAL',
+      badgeLabel: 'CLIMATE TRANSCRIPT • PROTOTYPE',
       title: 'Yuva GreenPassport™ Ready!',
       description:
-          'Your climate impact transcript is cryptographically verified and ready for student placements, LinkedIn credentials, and NAAC collegiate records.',
+          'Your climate action transcript (prototype, sample data) is ready to preview. Cryptographic signing is planned; it is not yet a verified credential.',
       customContent: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -145,7 +145,7 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
             ),
             const SizedBox(height: 8),
             Text(
-              'Audit Hash: ${passport.verificationHash}',
+              'Reference ID: ${passport.referenceId}',
               style: GoogleFonts.sourceCodePro(
                 fontSize: 10,
                 color: AppColors.mutedText,
@@ -165,9 +165,9 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
       context: context,
       stickerEmoji: '📜',
       badgeLabel: 'NAAC CRITERION 7.1 AUDIT',
-      title: 'Audit PDF Generated!',
+      title: 'Draft Summary Ready!',
       description:
-          'Official Institutional Decarbonization Audit has been compiled with university digital seals, EPA WARM carbon equations, and student QR verification.',
+          'A draft NAAC 7.1 concept summary (prototype) has been compiled from sample data and EPA WARM-style carbon equations.',
       customContent: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -354,7 +354,7 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'INDIA DIGITAL MRV CREDENTIAL',
+                    'CLIMATE ACTION TRANSCRIPT • PROTOTYPE',
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 10,
                       fontWeight: FontWeight.w900,
@@ -365,7 +365,7 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
                 ],
               ),
               const NeoPulseBadge(
-                label: 'VERIFIED',
+                label: 'PROTOTYPE',
                 badgeColor: AppColors.sageGreen,
                 dotColor: Color(0xFF1B5E20),
               ),
@@ -451,7 +451,7 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'SCAN TO AUDIT',
+                        'SCAN (DEMO)',
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 8,
                           fontWeight: FontWeight.w900,
@@ -467,9 +467,9 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
           ),
           const SizedBox(height: 14),
 
-          // Cryptographic Audit Hash Bar
+          // Reference ID bar (prototype; not a cryptographic hash)
           GestureDetector(
-            onTap: () => _copyToClipboard(passport.verificationHash, 'Cryptographic hash copied!'),
+            onTap: () => _copyToClipboard(passport.referenceId, 'Reference ID copied!'),
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -484,7 +484,7 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      passport.verificationHash,
+                      passport.referenceId,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.sourceCodePro(
@@ -497,6 +497,15 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
                   const Icon(Icons.copy_rounded, size: 14, color: AppColors.solidBlack),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Prototype transcript \u2014 signed verification coming soon',
+            style: GoogleFonts.plusJakartaSans(
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: AppColors.mutedText,
             ),
           ),
         ],
@@ -592,12 +601,12 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
         ),
         const SizedBox(height: 18),
 
-        // Section Title: Verifiable Audit Ledger
+        // Section Title: Action Ledger (sample data)
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Verifiable Action Ledger',
+              'Action Ledger (Sample entries)',
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
@@ -669,7 +678,7 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
                         ),
                       ),
                       Text(
-                        'Verified',
+                        action.isSample ? 'Sample entry' : 'Logged',
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
@@ -938,7 +947,7 @@ class _GreenPassportScreenState extends State<GreenPassportScreen>
         SizedBox(
           width: double.infinity,
           child: NeoButton(
-            text: 'Export Official NAAC Audit PDF',
+            text: 'Export NAAC 7.1 Draft (Prototype)',
             color: AppColors.cardWhite,
             leading: const Icon(Icons.picture_as_pdf_rounded, color: AppColors.solidBlack, size: 18),
             onPressed: () => _showExportPdfModal(passport),

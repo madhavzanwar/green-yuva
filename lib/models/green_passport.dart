@@ -8,6 +8,9 @@ class GreenPassportActionRecord {
   final String verificationType; // 'Sub-50m GPS & AI Vision', 'Peer Handover'
   final IconData icon;
 
+  /// True for hardcoded demo entries that are not derived from the user's real activity.
+  final bool isSample;
+
   const GreenPassportActionRecord({
     required this.title,
     required this.category,
@@ -15,6 +18,7 @@ class GreenPassportActionRecord {
     required this.timestamp,
     required this.verificationType,
     required this.icon,
+    this.isSample = false,
   });
 }
 
@@ -34,7 +38,8 @@ class GreenPassport {
   final int canteenPerksRedeemed;
   final int naacScore;
   final String naacGrade;
-  final String verificationHash;
+  /// Prototype reference ID. NOT a cryptographic hash or signature.
+  final String referenceId;
   final DateTime issuedAt;
   final String verificationUrl;
   final List<GreenPassportActionRecord> recentLedger;
@@ -55,7 +60,7 @@ class GreenPassport {
     required this.canteenPerksRedeemed,
     required this.naacScore,
     required this.naacGrade,
-    required this.verificationHash,
+    required this.referenceId,
     required this.issuedAt,
     required this.verificationUrl,
     required this.recentLedger,
