@@ -1,0 +1,68 @@
+{
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Madhav Zanwar",
+    "email": "madhavzanwar13@gmail.com",
+    "description": "Second-year B.Tech CSE (AI & ML) student at Pimpri Chinchwad College of Engineering (PCCOE), Pune, India. I build open-source tools for Indian students and contribute upstream to Meshery (CNCF), PEcAn (PecanProject) and KathiraveluLab (DREAMS, Beehive, Diomede). Green Yuva is my main project: an MIT-licensed, self-hostable campus climate-action app built with my teammate Divyani Papalkar. It won 2nd place at Eco Vision, PCCOE (2026). I am applying to take it from a working prototype to a real pilot that other Indian colleges can run themselves.",
+    "webpageUrl": {
+      "url": "https://github.com/madhavzanwar/green-yuva",
+      "wellKnown": "https://github.com/madhavzanwar/green-yuva/blob/main/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "green-yuva",
+      "name": "Green Yuva",
+      "description": "Green Yuva (ग्रीन युवा) is an open-source Flutter app (Android + web PWA) that turns campus sustainability into verified, rewarded action for Indian college students. Students do geofenced eco-missions (tree post-care, compost drives, energy audits) and upload photo proof. Campus admins approve the proof, and students earn Karma Points they can redeem at the college canteen. It also includes YuvaSwap, a peer-to-peer marketplace for reusing textbooks, drafters and lab gear, which reports the CO2 and waste diverted. Other modules are local air-quality readings, climate quizzes built around Indian case studies, and an AI eco-tutor. A working demo is live at https://greenyuva-e56f6.web.app. Current state: about 41,000 lines of Dart across 15 screens, scoped Firestore security rules and an MIT licence. Not yet in place: production data sources, tests, CI and a pilot with real users. This grant funds that work. Planned changes: switch to government open data (CPCB AQI via data.gov.in, NDMA SACHET alerts); replace proprietary map and AI dependencies with self-hostable options (OpenStreetMap via flutter_map, a pluggable LLM); add Marathi and Hindi; and package it so any Indian college can deploy its own instance. Anonymised campus impact data will be published under CC-BY 4.0.",
+      "webpageUrl": {
+        "url": "https://github.com/madhavzanwar/green-yuva",
+        "wellKnown": "https://github.com/madhavzanwar/green-yuva/blob/main/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/madhavzanwar/green-yuva",
+        "wellKnown": "https://github.com/madhavzanwar/green-yuva/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "climate",
+        "sustainability",
+        "education",
+        "india",
+        "open-data",
+        "air-quality",
+        "circular-economy",
+        "flutter",
+        "mobile-app",
+        "campus"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank-india",
+        "type": "bank",
+        "address": "",
+        "description": "Indian savings bank account (NEFT/IMPS). Account details will be shared privately with the grantor on selection."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "campus-pilot-2027",
+        "status": "active",
+        "name": "Green Yuva: production-ready open-source release and 3-campus Pune pilot (6 months)",
+        "description": "Total ask: INR 1,50,000 over 6 months (Jan to Jun 2027). Breakdown: (1) Part-time developer stipend, INR 15,000/month x 6 = INR 90,000. (2) Infrastructure for the pilot (Firebase Blaze, Supabase storage, LLM API, domain), about INR 3,000/month x 12 = INR 36,000. (3) Pilot operations at 3 Pune colleges (on-campus onboarding drives, printed QR mission markers, seed canteen rewards) = INR 24,000. Milestones: M1 (Months 1-2) Data integrity and quality: live CPCB AQI from data.gov.in; NDMA SACHET CAP alerts in place of static bulletins; server-signed (Ed25519) GreenPassport credentials with a public /verify page; unit and widget tests for the services layer; GitHub Actions CI. M2 (Months 3-4) Pilot: launch at PCCOE with the Eco Club, targeting 300 registered students and 1,000 verified actions; admin moderation dashboard; Marathi and Hindi localisation. M3 (Months 5-6) Replicability: config-driven multi-campus setup, OpenStreetMap as the default map, a pluggable LLM provider (Gemini or a self-hosted model), a self-hosting guide, a v1.0 release on GitHub, and an anonymised impact dataset (CC-BY 4.0). Monthly public progress updates will be posted in the repository.",
+        "amount": 150000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-india"
+        ]
+      }
+    ]
+  }
+}
